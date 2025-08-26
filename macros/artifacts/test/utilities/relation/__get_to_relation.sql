@@ -10,7 +10,8 @@
 
     {% if to_model.startswith('ref') %}
       {# to_model = ref('model') #}
-      {% set to_model = to_model.split('\'')[1].strip() %}
+      {% set normalized_quote_model = to_model | replace("'", '"') %}
+      {% set to_model = normalized_quote_model.split('\"')[1].strip() %}
       {{ return(dq_tools.__get_relation_ref(to_model)) }}
 
     {% elif to_model.startswith('source') %}
